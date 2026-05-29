@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anjali Kumari - BioData</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', Arial, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #e0f2f1 0%, #b2dfdb 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            padding: 20px;
+        }
+
+        /* Main Container */
+        .wrapper {
+            position: relative;
+            width: 100%;
+            max-width: 450px;
+            height: 650px;
+            perspective: 1500px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* The Box/Envelope Container */
+        .box-container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transform-style: preserve-3d;
+            transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+        }
+
+        /* NEW BEAUTIFUL SANATAN & NATURE THEMED COVER */
+        .box-cover {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            /* Sanatan Saffron/Maroon Rich Aesthetic Gradient */
+            background: radial-gradient(circle at center, #d32f2f 0%, #880e4f 100%);
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 10;
+            transition: transform 0.8s, opacity 0.5s;
+            backface-visibility: hidden;
+            /* Elegant Dual Golden Border representing traditional framing */
+            border: 4px solid #ffd700;
+            outline: 2px solid #ffd700;
+            outline-offset: -10px;
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+            overflow: hidden;
+        }
+
+        /* Sanatan Mandala Background Art Layer */
+        .box-cover::before {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(rgba(255, 215, 0, 0.15) 10%, transparent 70%);
+            border: 2px dashed rgba(255, 215, 0, 0.2);
+            border-radius: 50%;
+            z-index: 1;
+        }
+
+        /* Peacock Feather / Mor Pankh CSS Representation */
+        .peacock-feather-art {
+            position: relative;
+            width: 70px;
+            height: 100px;
+            background: linear-gradient(to bottom, #00c853, #0091ea);
+            border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.3), 0 5px 15px rgba(0,0,0,0.2);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 2;
+            margin-top: 10px;
+        }
+
+        .peacock-feather-art::before {
+            content: "";
+            width: 40px;
+            height: 60px;
+            background: radial-gradient(circle at center, #6200ea, #311b92);
+            border-radius: 50%;
+            display: block;
+        }
+
+        .peacock-feather-art::after {
+            content: "";
+            position: absolute;
+            width: 20px;
+            height: 30px;
+            background: #00e5ff;
+            border-radius: 50%;
+        }
+
+        /* Cover Text Styling */
+        .cover-content {
+            z-index: 2;
+        }
+
+        .box-cover h1 {
+            font-size: 2.6rem;
+            letter-spacing: 4px;
+            color: #ffd700;
+            text-shadow: 2px 3px 6px rgba(0,0,0,0.5);
+            margin-bottom: 10px;
+            font-weight: 800;
+        }
+
+        .box-cover p {
+            font-size: 1.2rem;
+            font-weight: 500;
+            color: #fff;
+            letter-spacing: 1px;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.4);
+        }
+
+        /* Traditional Blessing Text on Cover */
+        .shubh-labh {
+            font-size: 1rem;
+            color: #ffd700;
+            letter-spacing: 2px;
+            z-index: 2;
+            font-weight: 600;
+        }
+
+        .tap-hint {
+            z-index: 2;
+            font-size: 0.9rem;
+            background: rgba(255, 215, 0, 0.2);
+            color: #ffd700;
+            border: 1px solid #ffd700;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-weight: 600;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); box-shadow: 0 4px 10px rgba(0,0,0,0.2); }
+            50% { transform: scale(1.05); box-shadow: 0 6px 15px rgba(255, 215, 0, 0.4); }
+            100% { transform: scale(1); box-shadow: 0 4px 10px rgba(0,0,0,0.2); }
+        }
+
+        /* Biodata Sheet (Inside the box) */
+        .biodata-sheet {
+            position: absolute;
+            width: 95%;
+            height: 95%;
+            background-color: #fffde7;
+            border: 8px double #ff5252;
+            border-radius: 10px;
+            padding: 20px;
+            overflow-y: auto;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+            opacity: 0;
+            transform: scale(0.9) translateZ(-50px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 1;
+        }
+
+        /* Custom Scrollbar for Biodata */
+        .biodata-sheet::-webkit-scrollbar {
+            width: 6px;
+        }
+        .biodata-sheet::-webkit-scrollbar-thumb {
+            background-color: #d32f2f;
+            border-radius: 10px;
+        }
+
+        /* State when Box is Opened */
+        .wrapper.opened .box-cover {
+            transform: rotateY(-140deg) scale(0.8);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .wrapper.opened .biodata-sheet {
+            opacity: 1;
+            transform: scale(1) translateZ(0);
+            z-index: 20;
+        }
+
+        /* Content Styling inside Biodata */
+        .header-blessings {
+            text-align: center;
+            color: #d32f2f;
+            font-weight: bold;
+            font-size: 0.95rem;
+            margin-bottom: 5px;
+        }
+
+        .main-title {
+            text-align: center;
+            color: #c2185b;
+            font-size: 1.8rem;
+            text-decoration: underline;
+            font-weight: 800;
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+        }
+
+        .section-title {
+            color: #0288d1;
+            font-size: 1.1rem;
+            font-weight: 700;
+            border-bottom: 2px dashed #0288d1;
+            margin: 15px 0 10px 0;
+            padding-bottom: 3px;
+            text-transform: uppercase;
+        }
+
+        .info-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 10px;
+        }
+
+        .info-table td {
+            padding: 5px 2px;
+            vertical-align: top;
+            font-size: 0.9rem;
+        }
+
+        .info-table td.label {
+            width: 35%;
+            color: #7b1fa2;
+            font-weight: 600;
+        }
+
+        .info-table td.separator {
+            width: 5%;
+            color: #7b1fa2;
+            text-align: center;
+        }
+
+        .info-table td.value {
+            width: 60%;
+            color: #212121;
+            font-weight: 500;
+        }
+
+        .edu-item {
+            font-size: 0.88rem;
+            margin-bottom: 6px;
+            color: #212121;
+            padding-left: 15px;
+            position: relative;
+        }
+
+        .edu-item::before {
+            content: "➤";
+            position: absolute;
+            left: 0;
+            color: #388e3c;
+        }
+
+        .thought-item {
+            font-size: 0.85rem;
+            color: #e91e63;
+            margin-bottom: 8px;
+            font-style: italic;
+            padding-left: 18px;
+            position: relative;
+        }
+
+        .thought-item::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #e91e63;
+            font-weight: bold;
+        }
+
+        .close-btn {
+            display: block;
+            margin: 20px auto 0 auto;
+            background: #d32f2f;
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.85rem;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            transition: background 0.3s;
+        }
+
+        .close-btn:hover {
+            background: #b71c1c;
+        }
+
+        /* Mobile Adjustments */
+        @media (max-width: 480px) {
+            .wrapper {
+                height: 90vh;
+                max-height: 620px;
+            }
+            .box-cover h1 {
+                font-size: 2.3rem;
+            }
+            .biodata-sheet {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    </style>
+</head>
+<body>
+
+    <!-- ─── REPLACED PASSWORD SCREEN WITH EYE ICON ─── -->
+    <div id="password-screen" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(135deg, #e0f2f1 0%, #b2dfdb 100%); display: flex; flex-direction: column; justify-content: center; align-items: center; z-index: 9999; padding: 20px;">
+        <div style="background: white; padding: 30px; border-radius: 15px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); text-align: center; max-width: 350px; width: 100%; border: 2px solid #ffd700;">
+            <h3 style="color: #880e4f; margin-bottom: 15px; font-family: 'Poppins', sans-serif;">Enter Access Password</h3>
+            
+            <!-- Password Input Container with Eye Icon -->
+            <div style="position: relative; width: 100%; margin-bottom: 15px;">
+                <input type="password" id="pass-input" placeholder="Password yahan likhein..." style="width: 100%; padding: 12px; margin-bottom: 15px; border: 1px solid #ccc; border-radius: 8px; font-size: 1rem; text-align: center; outline: none;">
+                <!-- Eye Button (👁️) -->
+                <span id="toggle-eye" onclick="togglePasswordVisibility()" style="position: absolute; right: 15px; top: 50%; transform: translateY(-50%); cursor: pointer; font-size: 1.2rem; user-select: none;">👁️</span>
+            </div>
+
+            <button onclick="checkPassword()" style="background: #d32f2f; color: white; border: none; padding: 10px 25px; border-radius: 20px; font-weight: 600; cursor: pointer; width: 100%; font-size: 1rem;">Unlock Bio-Data</button>
+            <p id="error-msg" style="color: red; font-size: 0.85rem; margin-top: 10px; display: none;">Galat Password! Fir se koshish karein.</p>
+        </div>
+    </div>
+
+    <!-- JavaScript function for Eye Icon Toggle -->
+    <script>
+        function togglePasswordVisibility() {
+            const passInput = document.getElementById('pass-input');
+            const eyeIcon = document.getElementById('toggle-eye');
+            if (passInput.type === 'password') {
+                passInput.type = 'text';
+                eyeIcon.textContent = '🙈'; 
+            } else {
+                passInput.type = 'password';
+                eyeIcon.textContent = '👁️'; 
+            }
+        }
+    </script>
+
+    <!-- Purani line ko badalkar niche jaisa style="display: none;" kar dijiye -->
+    <div class="wrapper" id="container" style="display: none;">
+        <div class="box-container" onclick="openBox()">
+            
+            <div class="box-cover">
+                <div class="shubh-labh">॥ शुभ लाभ ॥</div>
+                
+                <div class="peacock-feather-art"></div>
+                
+                <div class="cover-content">
+                    <h1>BIO-DATA</h1>
+                    <p>Anjali Kumari</p>
+                </div>
+                
+                <div class="tap-hint">Tap to Open Box</div>
+            </div>
+
+            <div class="biodata-sheet" onclick="event.stopPropagation();">
+                <div class="header-blessings">!!Om Ganeshaya Namah!!</div>
+                <div class="main-title">BIO-DATA</div>
+
+                <div class="section-title">❖ My Personal Details :-</div>
+                <table class="info-table">
+                    <tr>
+                        <td class="label">Name</td>
+                        <td class="separator">:</td>
+                        <td class="value" style="color: #e91e63; font-weight: bold;">Anjali Kumari</td>
+                    </tr>
+                    <tr>
+                        <td class="label">Date of Birth</td>
+                        <td class="separator">:</td>
+                        <td class="value">21.05.2004</td>
+                    </tr>
+                    <tr>
+                        <td class="label">Height</td>
+                        <td class="separator">:</td>
+                        <td class="value">5'2" (Five Feet Two Inches)</td>
+                    </tr>
+                    <tr>
+                        <td class="label">Complexion</td>
+                        <td class="separator">:</td>
+                        <td class="value">Fair</td>
+                    </tr>
+                    <tr>
+                        <td class="label">Caste</td>
+                        <td class="separator">:</td>
+                        <td class="value">Yadav</td>
+                    </tr>
+                    <tr>
+                        <td class="label">Hobby</td>
+                        <td class="separator">:</td>
+                        <td class="value">Reading, Cooking, Home Decoration & To Sew.</td>
+                    </tr>
+                </table>
+
+                <div class="section-title">❖ Educational Qualification :-</div>
+                <div class="edu-item"><b>Matric</b> From B.S.E.B. Patna in 2019 .......... 1st Div. (73.6%)</div>
+                <div class="edu-item"><b>I.Sc.</b> from B.S.E.B. Patna in 2021 .......... 1st Div. (72.4%)</div>
+                <div class="edu-item"><b>B.A. (Hindi Home.)</b> from B.R.A.B.U. Muz. In 2024 ........ 1st Div. (66.5%)</div>
+
+                <div class="section-title">❖ My Family Details :-</div>
+                <table class="info-table">
+                    <tr>
+                        <td class="label">Father's Name</td>
+                        <td class="separator">:</td>
+                        <td class="value">Manoj Kumar <span style="color: #7b1fa2;">(L.I.C. Agent)</span></td>
+                    </tr>
+                    <tr>
+                        <td class="label">Mother's name</td>
+                        <td class="separator">:</td>
+                        <td class="value">Anita Devi <span style="color: #7b1fa2;">(Housewife)</span></td>
+                    </tr>
+                    <tr>
+                        <td class="label">Brother's Name</td>
+                        <td class="separator">:</td>
+                        <td class="value">Aman Raj Akash <span style="color: #7b1fa2;">(Pursuing B.Tech)</span></td>
+                    </tr>
+                    <tr>
+                        <td class="label">Sisters</td>
+                        <td class="separator">:</td>
+                        <td class="value">Three Sisters</td>
+                    </tr>
+                </table>
+
+                <div class="section-title">❖ Permanent Address :-</div>
+                <div style="font-size: 0.9rem; line-height: 1.5; color: #212121; font-weight: 500; padding-left: 5px;">
+                    • At + Post – Bakhari Doa,<br>
+                    • P.S. – Goraul,<br>
+                    • District – Vaishali, Bihar – 844122<br>
+                    • Contact No. - 9955256025
+                </div>
+
+                <div class="section-title">❖ Personal Thoughts :-</div>
+                <div class="thought-item">I value family traditions, respect elders, and believe in maintaining harmony in relationships.</div>
+                <div class="thought-item">I strive to grow as a responsible, kind, and understanding individual.</div>
+                <div class="thought-item">I believe in balancing personal growth with family values and cultural roots.</div>
+
+                <button class="close-btn" onclick="closeBox()">Close Box</button>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+
+        const SECRET_PASSWORD = "#Anjali@395728gf84y5bfhef"; 
+
+        function checkPassword() {
+            const userInput = document.getElementById('pass-input').value;
+            const errorMsg = document.getElementById('error-msg');
+            const container = document.getElementById('container');
+            const passScreen = document.getElementById('password-screen');
+
+            if (userInput === SECRET_PASSWORD) {
+                passScreen.style.display = 'none'; 
+                container.style.display = 'flex';   
+            } else {
+                errorMsg.style.display = 'block';   
+                document.getElementById('pass-input').value = ""; 
+            }
+        }
+
+        const container = document.getElementById('container');
+
+        function openBox() {
+            container.classList.add('opened');
+        }
+
+        function closeBox() {
+            container.classList.remove('opened');
+        }
+    </script>
+</body>
+</html>
